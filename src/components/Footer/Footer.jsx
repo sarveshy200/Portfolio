@@ -1,8 +1,37 @@
-import React from "react";
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
+import React, { useEffect, useState } from "react";
+import { FaGithub, FaLinkedin, FaFacebook, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
-  // Smooth scroll function
+  const [footerData, setFooterData] = useState(null);
+
+  useEffect(() => {
+    // Fetch API data
+    const fetchFooterData = async () => {
+      try {
+        const response = await fetch("https://sarvesh-portfolio.gt.tc/wp-json/mobile/v1/header-section");
+        const result = await response.json();
+        if (result.status === "success") {
+          setFooterData(result.data);
+        }
+      } catch (error) {
+        console.error("Error fetching footer data:", error);
+      }
+    };
+
+    fetchFooterData();
+  }, []);
+
+  // Map social media names to icons
+  const iconMap = {
+    Github: <FaGithub />,
+    Linkdin: <FaLinkedin />, // typo in API: "Linkdin"
+    Facebook: <FaFacebook />,
+    Twitter: <FaTwitter />,
+    Instagram: <FaInstagram />,
+    Youtube: <FaYoutube />,
+  };
+
+  // Smooth scroll
   const handleScroll = (sectionId) => {
     const section = document.getElementById(sectionId);
     if (section) {
@@ -14,9 +43,11 @@ const Footer = () => {
     <footer className="text-white py-8 px-[12vw] md:px-[7vw] lg:px-[20vw]">
       <div className="container mx-auto text-center">
         {/* Name / Logo */}
-        <h2 className="text-xl font-semibold text-purple-500">Sarvesh Kumar Yadav</h2>
+        <h2 className="text-xl font-semibold text-purple-500">
+          {footerData ? "Sarvesh Kumar Yadav" : "Loading..."}
+        </h2>
 
-        {/* Navigation Links - Responsive */}
+        {/* Navigation Links */}
         <nav className="flex flex-wrap justify-center space-x-4 sm:space-x-6 mt-4">
           {[
             { name: "About", id: "about" },
@@ -35,29 +66,22 @@ const Footer = () => {
           ))}
         </nav>
 
-        {/* Social Media Icons - Responsive */}
+        {/* Social Media Icons */}
         <div className="flex flex-wrap justify-center space-x-4 mt-6">
-          {[
-            { icon: <FaFacebook />, link: "https://www.facebook.com/tarun.kaushik.3511041/" },
-            { icon: <FaTwitter />, link: "https://twitter.com/CodingMaster6?s=09" },
-            { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/tarun-kaushik-553b441a4" },
-            { icon: <FaInstagram />, link: "https://www.instagram.com/coding_.master/" },
-            { icon: <FaYoutube />, link: "https://www.youtube.com/codingmasteryt" },
-            
-          ].map((item, index) => (
+          {footerData?.contact_us?.map((item, index) => (
             <a
               key={index}
-              href={item.link}
+              href={item.your_url}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110"
             >
-              {item.icon}
+              {iconMap[item.social_media_name] || item.social_media_name}
             </a>
           ))}
         </div>
 
-        {/* Copyright Text */}
+        {/* Copyright */}
         <p className="text-sm text-gray-400 mt-6">
           © 2025 Sarvesh Kumar Yadav. All rights reserved.
         </p>
