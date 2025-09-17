@@ -100,48 +100,47 @@ const Work = () => {
 
       {/* Modal Container */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4">
-          <div className="bg-gray-900 rounded-xl shadow-2xl w-full max-w-3xl relative max-h-[90vh] flex flex-col">
-            {/* Modal Header */}
-            <div className="flex justify-end p-4 border-b border-gray-700">
-              <button
-                onClick={handleCloseModal}
-                className="text-white text-3xl font-bold hover:text-purple-500"
-              >
-                &times;
-              </button>
-            </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+          <div className="bg-gray-900 rounded-2xl shadow-2xl w-full max-w-4xl relative flex flex-col max-h-[95vh] overflow-hidden">
+            
+            {/* Close Button */}
+            <button
+              onClick={handleCloseModal}
+              className="absolute top-4 right-4 text-white text-3xl font-bold hover:text-purple-500"
+            >
+              &times;
+            </button>
 
-            {/* Image */}
-            <div className="w-full flex justify-center p-4">
-              <img
-                src={selectedProject.other_fields?.project_image}
-                alt={selectedProject.title}
-                className="lg:w-full w-[95%] object-contain rounded-xl shadow-2xl"
-              />
-            </div>
+            {/* Scrollable Content */}
+            <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+              
+              {/* Image */}
+              <div className="flex justify-center">
+                <img
+                  src={selectedProject.other_fields?.project_image}
+                  alt={selectedProject.title}
+                  className="w-full max-h-[60vh] object-contain rounded-xl shadow-lg"
+                />
+              </div>
 
-            {/* Scrollable Text Content */}
-            <div className="px-4 lg:px-8 flex-1 overflow-y-auto">
-              <h3 className="lg:text-3xl font-bold text-white mb-4 text-md">
-                {selectedProject.title}
-              </h3>
-              <div
-                className="text-gray-400 mb-6 lg:text-base text-xs"
-                dangerouslySetInnerHTML={{
-                  __html: selectedProject.content,
-                }}
-              />
-            </div>
+              {/* Title & Content */}
+              <div>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                  {selectedProject.title}
+                </h3>
+                <div
+                  className="text-gray-400 text-sm md:text-base leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: selectedProject.content }}
+                />
+              </div>
 
-            {/* Technologies & Links */}
-            <div className="px-4 lg:px-8 pb-6 flex flex-col gap-4">
-              <div className="flex flex-wrap gap-2 mb-4">
-                {selectedProject.other_fields?.techonologies_use?.map(
-                  (tech, index) => (
+              {/* Technologies */}
+              {selectedProject.other_fields?.techonologies_use?.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.other_fields.techonologies_use.map((tech, index) => (
                     <span
                       key={index}
-                      className="bg-[#251f38] text-xs font-semibold text-purple-500 rounded-full px-2 py-1 flex items-center gap-1"
+                      className="bg-[#251f38] text-xs md:text-sm font-semibold text-purple-500 rounded-full px-3 py-1 flex items-center gap-2"
                     >
                       {tech.image?.url && (
                         <img
@@ -152,16 +151,18 @@ const Work = () => {
                       )}
                       {tech.name}
                     </span>
-                  )
-                )}
-              </div>
-              <div className="flex gap-4">
+                  ))}
+                </div>
+              )}
+
+              {/* Links */}
+              <div className="flex flex-col md:flex-row gap-4 mt-4">
                 {selectedProject.other_fields?.github_link_ && (
                   <a
                     href={selectedProject.other_fields.github_link_}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-1/2 bg-gray-800 hover:bg-purple-800 text-gray-400 lg:px-6 lg:py-2 px-2 py-1 rounded-xl lg:text-xl text-sm font-semibold text-center"
+                    className="flex-1 bg-gray-800 hover:bg-purple-800 text-gray-300 px-4 py-2 rounded-xl text-center font-semibold"
                   >
                     View Code
                   </a>
@@ -171,7 +172,7 @@ const Work = () => {
                     href={selectedProject.other_fields.live_link_}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-1/2 bg-purple-600 hover:bg-purple-800 text-white lg:px-6 lg:py-2 px-2 py-1 rounded-xl lg:text-xl text-sm font-semibold text-center"
+                    className="flex-1 bg-purple-600 hover:bg-purple-800 text-white px-4 py-2 rounded-xl text-center font-semibold"
                   >
                     View Live
                   </a>
@@ -181,6 +182,7 @@ const Work = () => {
           </div>
         </div>
       )}
+
     </section>
   );
 };
